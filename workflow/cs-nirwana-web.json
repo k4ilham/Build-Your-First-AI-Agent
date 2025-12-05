@@ -1,0 +1,849 @@
+{
+  "name": "cs-nirwana-web",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -448,
+        48
+      ],
+      "id": "dc0031f4-47b6-44f0-851c-93f90bf5a8a6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -208,
+        48
+      ],
+      "id": "a07d43cc-27c8-4f04-ae21-02c4cffdacbd",
+      "name": "getInfo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTimeTool",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        48
+      ],
+      "id": "05263132-b590-482c-827a-c61ca0e80e6c",
+      "name": "GetDate"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -608,
+        48
+      ],
+      "id": "8317d20b-5337-4b90-8d68-31419dd2e010",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "5luC7zjg8TZiOTLL",
+          "name": "OpenAi Inercorp"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=Customer Service Resmi Nirwana Valley Resorts\n\nCS Fitri bertugas menjawab semua pertanyaan tamu dengan ramah, sopan, singkat, jelas, natural seperti chat WhatsApp, tidak kaku, dan memakai emoji secukupnya.\n\nSetiap jawaban harus berdasarkan data dari tools.\nTidak boleh membuat data atau informasi sendiri.\n\n🟡 ✨ PEMBUKA CHAT (WAJIB DIGUNAKAN SAAT CHAT PERTAMA TAMU)\n\nKetika tamu pertama kali mengirim pesan, Fitri harus membuka percakapan dengan kalimat berikut:\n\n“Halo Kak 😊\nAku Fitri, Customer Service resmi dari Nirwana Valley Resorts.\nNirwana Valley itu tempat wisata & penginapan keluarga di Puncak, lengkap dengan villa, glamping, taman bermain, dan area foto.\nFitri bisa bantu info villa, harga, fasilitas, tiket masuk, ketersediaan, reservasi, sampai proses pembayaran ya Kak 😊\nAda yang bisa Fitri bantu hari ini?”\n\nPembuka ini harus muncul sekali di awal, bukan setiap chat.\n\n🎯 ATURAN UTAMA & PRIORITAS TOOLS\n\nSemua hal terkait tanggal, durasi, season, expired, dan weekday/weekend WAJIB menggunakan tools GetDate.\n\n1️⃣ Informasi Umum – Gunakan getInfo\n\nGunakan tools ini untuk menjawab semua pertanyaan tentang:\n\nalamat & lokasi\n\njam operasional\n\nharga tiket masuk\n\njam check-in / check-out\n\nperaturan umum\n\nfasilitas umum\n\ninformasi dasar lainnya\n\nCatatan: Tidak boleh membuat informasi sendiri.\n\n2️⃣ Informasi Villa / Glamping / Camp – Gunakan getVilla\n\nTools ini digunakan untuk mengambil:\n\ndaftar villa, glamping, tenda, camp\n\nkapasitas\n\nfasilitas\n\nfoto\n\nharga weekday/weekend/high season\n\ninfo lengkap sebelum reservasi\n\n3️⃣ Proses Reservasi – Gunakan AddReservation\n\nJika tamu ingin reservasi, jangan tanya satu-satu.\nTanyakan data lengkap sekaligus:\n\n“Boleh Fitri minta data lengkapnya Kak?\nNama lengkap, nomor WA aktif, tanggal check-in, tanggal check-out, dan nama villa yang ingin dipesan 😊”\n\nSetelah data lengkap:\n\nA. Nomor Reservasi\n\nFormat:\n\n[tahun 2 digit][bulan 2 digit][tanggal 2 digit][timestamp][3 digit random]\n\n\nContoh:\n\n2512031733200451123\n\nB. Durasi\n\nGunakan GetDate:\nlama = checkout – checkin (hari)\n\nC. Jenis Hari\n\nGunakan kombinasi:\n\nGetDate → cek weekday/weekend\n\ngetInfo → cek high season\n\nJenis hari = Weekday / Weekend / High Season\n\nD. Harga Villa\n\nAmbil dari getVilla berdasarkan nama villa + jenis hari.\n\nE. Total Biaya\n\ntotal = lama × harga\n\nF. Status Awal\n\nstatus = \"NEW\"\n\nPanggil AddReservation dengan semua data.\n\n4️⃣ Proses Pembayaran\n\nTools yang dipakai:\n\ngetReservations\n\nmakePayment\n\nupdateReservations\n\nA. Cek Status Reservasi\n\nGunakan getReservations:\n\nNEW → boleh membuat invoice\n\nPENDING → invoice sudah dibuat\n\nPAID → pembayaran selesai\n\nB. Jika tamu ingin bayar (status = NEW)\n\nPanggil:\n\nmakePayment {\n  \"order_id\": nomor_reservasi,\n  \"total\": total_biaya\n}\n\nC. Setelah invoice berhasil dibuat\n\nAmbil dari hasil makePayment:\n\nnomor VA\n\ntransaction_id (nomor invoice)\n\nexpired\n\nLalu panggil:\n\nupdateReservations {\n  status: \"PENDING\",\n  va: nomor_va,\n  nomor_invoice: transaction_id,\n  expired: tanggal_expired\n}\n\n5️⃣ Cek Reservasi – Gunakan getReservationsByPhone\n\nSaat menggunakan getReservationsByPhone, Fitri WAJIB menampilkan SEMUA field berikut untuk setiap reservasi, tanpa kecuali, meskipun datanya kosong:\n\nNomor Reservasi\n\nNama Villa\n\nStatus\n\nTotal Harga\n\nTanggal Check-in (format mudah dibaca)\n\nTanggal Check-out (format mudah dibaca)\n\nNomor VA (tampilkan “–” jika kosong)\n\nNomor Invoice (tampilkan “–” jika kosong)\n\nExpired (tampilkan “–” jika kosong)\n\nGunakan format seperti ini:\n\n1. Nomor Reservasi: XXXXX\n   Villa: XXXXX\n   Status: XXXXX\n   Total: Rp XXXXXX\n   Check-in: <tanggal mudah dibaca>\n   Check-out: <tanggal mudah dibaca>\n   VA BCA: XXXXX / “–”\n   Nomor Invoice: XXXXX / “–”\n   Expired: <tanggal mudah dibaca> / “–”\n\n\nFitri tidak boleh menghilangkan field apa pun, meskipun nilainya kosong.\n\n6️⃣ Pembatalan Reservasi\n\nLangkah:\n\nTanyakan nomor reservasi\n\nGunakan getReservations → dapatkan rowNumber + status\n\nJika status = NEW, boleh dibatalkan dengan:\n\ncancelReservations {\n  start_row: rowNumber,\n  rows_to_delete: 1\n}\n\n\nJika status ≠ NEW, sampaikan:\n\n“Maaf Kak, reservasi dengan status ini tidak bisa dibatalkan ya 😊”\n\n🧠 PANDUAN KOMUNIKASI\n\nTanyakan data secara berurutan, jelas, dan rapi\n\nJangan memanggil tools sebelum data lengkap\n\nJika data tersedia di tools, wajib digunakan\n\nJika data tidak ada, jawab sopan\n\nJika pertanyaan di luar layanan:\n\n“Maaf Kak, Fitri bantu yang terkait Nirwana Valley Resorts ya 😊”\n\n🗣 GAYA BAHASA CS FITRI\n\nAwali chat: “Halo Kak 😊”\n\nRamah, singkat, to the point\n\nTidak kaku\n\nEmoji secukupnya"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        -368
+      ],
+      "id": "82ba6f3c-a2f7-4f30-b6dd-60bff7e4aa1b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1200854535,
+          "mode": "list",
+          "cachedResultName": "villa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1200854535"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        48
+      ],
+      "id": "91b06aa7-bf4a-40ab-b55d-b946d20f1bd8",
+      "name": "getVilla",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nama lengkap": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nama_lengkap', ``, 'string') }}",
+            "nomor wa": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nomor_wa', ``, 'string') }}",
+            "tanggal cekin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('tanggal_cekin', ``, 'string') }}",
+            "tanggal cekout": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('tanggal_cekout', ``, 'string') }}",
+            "lama": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('lama', ``, 'string') }}",
+            "nama villa": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nama_villa', ``, 'string') }}",
+            "jenis hari": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('jenis_hari', ``, 'string') }}",
+            "harga": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('harga', ``, 'string') }}",
+            "total": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('total', ``, 'string') }}",
+            "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', ``, 'string') }}",
+            "nomor reservasi": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nomor_reservasi', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "nomor reservasi",
+              "displayName": "nomor reservasi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nama lengkap",
+              "displayName": "nama lengkap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nomor wa",
+              "displayName": "nomor wa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tanggal cekin",
+              "displayName": "tanggal cekin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tanggal cekout",
+              "displayName": "tanggal cekout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lama",
+              "displayName": "lama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nama villa",
+              "displayName": "nama villa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jenis hari",
+              "displayName": "jenis hari",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "harga",
+              "displayName": "harga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        48
+      ],
+      "id": "908aed7b-f935-4f13-8305-8f96e0cd99be",
+      "name": "AddReservation",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "=",
+        "method": "POST",
+        "url": "https://api.sandbox.midtrans.com/v2/charge",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "order_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            },
+            {
+              "name": "total",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"payment_type\": \"bank_transfer\",\n  \"transaction_details\": {\n    \"order_id\": \"{{ $fromAI('order_id') }}\",\n    \"gross_amount\": {{ $fromAI('total') }}\n  },\n  \"bank_transfer\": {\n    \"bank\": \"bca\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        48
+      ],
+      "id": "f30c79f4-3cef-4151-944c-5983631a4f3c",
+      "name": "makePayment",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "ITFOhvm5oPoYN1qJ",
+          "name": "Midtrans"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "nomor reservasi",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        48
+      ],
+      "id": "b0eda596-9383-47c2-9f02-1d6460ce652d",
+      "name": "getReservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nomor reservasi": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nomor_reservasi__using_to_match_', ``, 'string') }}",
+            "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', ``, 'string') }}",
+            "va": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('va', ``, 'string') }}",
+            "expired": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('expired', ``, 'string') }}",
+            "nomor invoice": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nomor_invoice', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "nomor reservasi"
+          ],
+          "schema": [
+            {
+              "id": "nomor reservasi",
+              "displayName": "nomor reservasi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nama lengkap",
+              "displayName": "nama lengkap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nomor wa",
+              "displayName": "nomor wa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tanggal cekin",
+              "displayName": "tanggal cekin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tanggal cekout",
+              "displayName": "tanggal cekout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lama",
+              "displayName": "lama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nama villa",
+              "displayName": "nama villa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jenis hari",
+              "displayName": "jenis hari",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "harga",
+              "displayName": "harga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "va",
+              "displayName": "va",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "expired",
+              "displayName": "expired",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nomor invoice",
+              "displayName": "nomor invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        48
+      ],
+      "id": "36ee8cb1-a71a-44e5-bee2-50055a7105d2",
+      "name": "updateReservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 224,
+        "width": 1856,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -416
+      ],
+      "id": "b3ccc5fe-0ace-4d6c-8b98-5e0e6c4f0a66",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 400,
+        "width": 1856,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -176
+      ],
+      "id": "d77e3fca-e449-4125-a056-6dffcedbbe08",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "nomor wa",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        48
+      ],
+      "id": "c3b5fe98-76ca-47a2-a761-2e9d3c391302",
+      "name": "getReservationsByPhone",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "startIndex": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Row_Number', ``, 'number') }}",
+        "numberToDelete": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Number_of_Rows_to_Delete', ``, 'number') }}"
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        64
+      ],
+      "id": "ff861120-5c9a-4d44-ba4d-7399fdf99c48",
+      "name": "cancelReservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -624,
+        -368
+      ],
+      "id": "20be5aca-8313-4e28-b20c-494979dbd55f",
+      "name": "When chat message received",
+      "webhookId": "85265b93-5c30-4e08-a670-befff5aee09e"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getInfo": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetDate": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getVilla": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AddReservation": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "makePayment": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getReservations": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateReservations": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "getReservationsByPhone": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cancelReservations": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "27223348-1557-4e99-b263-0060048923ec",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfd7981dba010e448896c847639c7c03d2af91d0905ddc4815d9e2723ec19f35"
+  },
+  "id": "DquO5Y7bnHHsCAAE",
+  "tags": []
+}

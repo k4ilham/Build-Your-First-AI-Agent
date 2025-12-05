@@ -1,0 +1,401 @@
+{
+  "name": "Follow-Up-Arrive",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "settlement"
+            },
+            {
+              "lookupColumn": "tanggal cekin",
+              "lookupValue": "={{ $now.plus({ days: 1 }).toFormat(\"yyyy-MM-dd\") }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -432,
+        -96
+      ],
+      "id": "963edf88-29ca-40c0-8b4d-6ff72515c8c9",
+      "name": "getPendingStatus",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -240,
+        -96
+      ],
+      "id": "36034db6-ff80-4bd0-8588-2a91b5b0403b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "=inercorp",
+        "chatId": "={{ $json['nomor wa'] }}@c.us",
+        "text": "=Halo Kak {{ $json[\"nama lengkap\"] }} 😊  \n\nFitri ingatkan ya Kak, jangan lupa datang ke Nirwana Valley besok, \n\n{{ new Date($json[\"tanggal cekin\"]).toLocaleString(\"id-ID\", { \n    weekday: \"long\", \n    day: \"2-digit\", \n    month: \"long\", \n    year: \"numeric\"\n}) }}\n\nKakak punya reservasi selama {{ $json.lama }} hari di {{ $json[\"nama villa\"] }} 🌿✨\n\nKalau ada yang mau ditanyakan atau butuh bantuan sebelum datang, kabari Fitri ya Kak 😊\n",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        288,
+        -96
+      ],
+      "id": "58d5ab1f-aea9-4a80-8640-81e6dd1bc32d",
+      "name": "Send a text message",
+      "credentials": {
+        "wahaApi": {
+          "id": "d9bOF8DUfBtSjzd6",
+          "name": "WAHA 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1001949665,
+          "mode": "list",
+          "cachedResultName": "followup",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1001949665"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nomor wa": "={{ $('Loop Over Items').item.json['nomor wa'] }}",
+            "pesan": "={{ $json.message.extendedTextMessage.text }}",
+            "nomor reservasi": "={{ $('Loop Over Items').item.json['nomor reservasi'] }}",
+            "nomor invoice": "={{ $('Loop Over Items').item.json['nomor invoice'] }}",
+            "status": "={{ $('Loop Over Items').item.json.status }}",
+            "tanggal": "={{ $('Schedule Trigger').item.json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "tanggal",
+              "displayName": "tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nomor wa",
+              "displayName": "nomor wa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nomor reservasi",
+              "displayName": "nomor reservasi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nomor invoice",
+              "displayName": "nomor invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pesan",
+              "displayName": "pesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        208
+      ],
+      "id": "10dfdad3-ff15-4e06-bed2-a662513ac882",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -608,
+        -96
+      ],
+      "id": "8b7bc1d1-0b22-4285-8a42-74b4bed6a9f5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 272,
+        "width": 1296
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -128
+      ],
+      "id": "074ac940-5d99-49ba-b2e2-6676de348db9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b2313d8-60dd-4958-9090-22f76985f52d",
+              "leftValue": "={{ $json['chat_id'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "a07ff023-02be-46c4-8816-ad8330fb359b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json['chat_id'] }}",
+        "text": "=Halo Kak {{ $json[\"nama lengkap\"] }} 😊  \n\nFitri ingatkan ya Kak, jangan lupa datang ke Nirwana Valley besok, \n\n{{ new Date($json[\"tanggal cekin\"]).toLocaleString(\"id-ID\", { \n    weekday: \"long\", \n    day: \"2-digit\", \n    month: \"long\", \n    year: \"numeric\"\n}) }}\n\nKakak punya reservasi selama {{ $json.lama }} hari di {{ $json[\"nama villa\"] }} 🌿✨\n\nKalau ada yang mau ditanyakan atau butuh bantuan sebelum datang, kabari Fitri ya Kak 😊\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        208
+      ],
+      "id": "60a2f3b0-a7d9-42cb-a867-1523b763f961",
+      "name": "Send a text message1",
+      "webhookId": "18dd42d0-e29d-4051-8a3f-e944488d6256",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q2wp3Mk1rDQH9uB1",
+          "name": "Telegram nirwana_valley_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 272,
+        "width": 1296,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        160
+      ],
+      "id": "092c8806-ddb0-44cb-af7b-4f88b0b38caf",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "getPendingStatus": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "getPendingStatus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "99718b92-ecc4-42e8-861f-2e8dfaca550f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfd7981dba010e448896c847639c7c03d2af91d0905ddc4815d9e2723ec19f35"
+  },
+  "id": "UpdTHEu6dmsZUYGl",
+  "tags": []
+}

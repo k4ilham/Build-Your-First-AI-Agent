@@ -1,0 +1,716 @@
+{
+  "name": "Callback-Payment-Gateway",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a73518e7-fb77-466c-a99d-ee97aa23c5fc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1072,
+        -368
+      ],
+      "id": "b8890d75-fbf3-4aca-a022-43635c876242",
+      "name": "Webhook",
+      "webhookId": "a73518e7-fb77-466c-a99d-ee97aa23c5fc"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nomor invoice": "={{ $json.transaction_id }}",
+            "status": "={{ $json.transaction_status }}"
+          },
+          "matchingColumns": [
+            "nomor invoice"
+          ],
+          "schema": [
+            {
+              "id": "nomor reservasi",
+              "displayName": "nomor reservasi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nama lengkap",
+              "displayName": "nama lengkap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nomor wa",
+              "displayName": "nomor wa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tanggal cekin",
+              "displayName": "tanggal cekin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tanggal cekout",
+              "displayName": "tanggal cekout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "lama",
+              "displayName": "lama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nama villa",
+              "displayName": "nama villa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jenis hari",
+              "displayName": "jenis hari",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "harga",
+              "displayName": "harga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "va",
+              "displayName": "va",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "expired",
+              "displayName": "expired",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nomor invoice",
+              "displayName": "nomor invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -688,
+        -368
+      ],
+      "id": "1a0a51ae-4097-46f1-8efe-fc57c15fbefa",
+      "name": "updateReservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('body').item.json.transaction_status }}",
+                    "rightValue": "settlement",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a0d94501-6451-411b-89fa-37e11f1700cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "settlement"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b17029fd-dea7-4806-b2a1-39c755b35c57",
+                    "leftValue": "={{ $('body').item.json.transaction_status }}",
+                    "rightValue": "pending",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pending"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4ce8d807-8f1b-472b-8ba4-ce905520bdea",
+                    "leftValue": "={{ $('body').item.json.transaction_status }}",
+                    "rightValue": "expired",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "expired"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -1056,
+        -96
+      ],
+      "id": "25edaefa-15e1-4cce-882b-e92207fc00ab",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "data": "={{ $('body').item.json.transaction_id }}",
+        "outputFormat": "png",
+        "dotsOptions": {},
+        "advancedOptions": {},
+        "backgroundOptions": {
+          "backgroundColor": "#ffffff",
+          "transparentBackground": false
+        },
+        "cornerSquareOptions": {},
+        "cornerDotOptions": {}
+      },
+      "type": "@ydtb/n8n-nodes-qr-style.qrStyledNode",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        -112
+      ],
+      "id": "9d65e365-1d79-4e1c-a62b-9e58811e0e61",
+      "name": "QR Styled Node"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "=inercorp",
+        "chatId": "={{ $('getReservations').item.json['nomor wa'] }}@c.us",
+        "text": "=Halo Kak {{ $('getReservations').item.json['nama lengkap'] }} 😊\nPembayaran untuk reservasi {{ $('getReservations').item.json['nomor reservasi'] }} sudah kami terima ya, Kak. Terima kasih 🙏\n\nQR bukti reservasi juga sudah Fitri kirim.\nSilakan ditunjukkan atau di-scan oleh petugas saat tiba di lokasi nanti, ya Kak 😊",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        -80,
+        -368
+      ],
+      "id": "a8047b0f-b8ca-4c44-8929-7aef5e860878",
+      "name": "Send a text message",
+      "credentials": {
+        "wahaApi": {
+          "id": "d9bOF8DUfBtSjzd6",
+          "name": "WAHA 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Image",
+        "session": "=inercorp",
+        "chatId": "={{ $('getReservations').item.json['nomor wa'] }}@c.us",
+        "file": "={\n  \"mimetype\": \"image/png\",\n  \"filename\": \"qrcode.png\",\n  \"url\": \"data:image/png;base64,{{ $('QR Styled Node').item.json.qrCodeBase64 }}\"\n}\n",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        -288,
+        -368
+      ],
+      "id": "e7f867f9-3fc7-4912-88f9-a0ddfe2f2202",
+      "name": "Send an image",
+      "credentials": {
+        "wahaApi": {
+          "id": "d9bOF8DUfBtSjzd6",
+          "name": "WAHA 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw",
+          "mode": "list",
+          "cachedResultName": "n8n-nirvana",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1560126322,
+          "mode": "list",
+          "cachedResultName": "reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lKaIZJtPgGSnjkh73FpxUxnlMPvF_3FiDkDMbzG1agw/edit#gid=1560126322"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "nomor invoice",
+              "lookupValue": "={{ $json['nomor invoice'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -544,
+        -368
+      ],
+      "id": "f65cd4be-5e81-4ec5-8658-4b223a04df56",
+      "name": "getReservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qm4aFXIcY3te5Yfw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f6f3ff4-8c7c-4b7e-8f33-35d103884acf",
+              "name": "transaction_time",
+              "value": "={{ $json.body.transaction_time }}",
+              "type": "string"
+            },
+            {
+              "id": "b2443ee9-a713-4395-80bd-6c9110c4dd58",
+              "name": "transaction_id",
+              "value": "={{ $json.body.transaction_id }}",
+              "type": "string"
+            },
+            {
+              "id": "7513b244-e624-475e-bb10-1564915918fb",
+              "name": "order_id",
+              "value": "={{ $json.body.order_id }}",
+              "type": "string"
+            },
+            {
+              "id": "66c128e2-15c4-4847-9ca8-f9662f8cabbc",
+              "name": "transaction_status",
+              "value": "={{ $json.body.transaction_status }}",
+              "type": "string"
+            },
+            {
+              "id": "70627fb6-64ee-46d6-b03a-0f708f6d5907",
+              "name": "payment_type",
+              "value": "={{ $json.body.payment_type }}",
+              "type": "string"
+            },
+            {
+              "id": "95c5df97-42a8-4474-a8d0-704ee0d897ed",
+              "name": "gross_amount",
+              "value": "={{ $json.body.gross_amount }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -880,
+        -368
+      ],
+      "id": "80767f21-332f-4152-8adb-d519b5b25609",
+      "name": "body"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 256,
+        "width": 1696,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        -432
+      ],
+      "id": "aa746d17-2fc1-41ef-957a-ca0133257ae6",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b2313d8-60dd-4958-9090-22f76985f52d",
+              "leftValue": "={{ $('getReservations').item.json['chat_id'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -480,
+        -112
+      ],
+      "id": "291402f4-c84a-4208-bf72-27bdac389b8e",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('getReservations').item.json['chat_id'] }}",
+        "binaryData": true,
+        "binaryPropertyName": "qrCode",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -288,
+        -96
+      ],
+      "id": "ad5ee703-292d-4a12-9cac-32cd16f9f8cd",
+      "name": "Send a photo message",
+      "webhookId": "3a3d8137-95dd-4174-a47e-21182f65c18f",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q2wp3Mk1rDQH9uB1",
+          "name": "Telegram nirwana_valley_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('getReservations').item.json['chat_id'] }}",
+        "text": "=Halo Kak {{ $('getReservations').item.json['nama lengkap'] }} 😊\nPembayaran untuk reservasi {{ $('getReservations').item.json['nomor reservasi'] }} sudah kami terima ya, Kak. Terima kasih 🙏\n\nQR bukti reservasi juga sudah Fitri kirim.\nSilakan ditunjukkan atau di-scan oleh petugas saat tiba di lokasi nanti, ya Kak 😊",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -64,
+        -96
+      ],
+      "id": "0cfafe95-db30-48f4-8d9b-b86ad3179bbe",
+      "name": "Send a text message1",
+      "webhookId": "18dd42d0-e29d-4051-8a3f-e944488d6256",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q2wp3Mk1rDQH9uB1",
+          "name": "Telegram nirwana_valley_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 256,
+        "width": 1696,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        -160
+      ],
+      "id": "943e0844-88c4-4f64-98ca-a3420505ff82",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateReservations": {
+      "main": [
+        [
+          {
+            "node": "getReservations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "QR Styled Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QR Styled Node": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "getReservations": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an image": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "body": {
+      "main": [
+        [
+          {
+            "node": "updateReservations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a photo message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a photo message": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ec1804c7-8bd9-4154-b507-55fdaae11d74",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfd7981dba010e448896c847639c7c03d2af91d0905ddc4815d9e2723ec19f35"
+  },
+  "id": "YC4AEal2vAzs0qfQ",
+  "tags": []
+}
